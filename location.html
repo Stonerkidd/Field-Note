@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <meta name="description" content="Share your live location with at least five trusted invitees for a limited time.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Live Location — Fieldnote</title>
+  <style>
+    :root {
+      --ink: #1c2924; --muted: #6b7770; --paper: #f5f5f0; --white: #fff;
+      --line: #e6e9e1; --green: #234f3d; --green-dark: #193d2e;
+      --green-soft: #e8efe8; --orange: #e2744c; --orange-soft: #fff0e9;
+      --red: #a63d35;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--paper); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(100% - 36px, 920px); margin: 0 auto; }
+    .topbar { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 11px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .brand-name { font-size: 19px; font-weight: 750; letter-spacing: -.7px; }
+    .brand-name span { color: var(--green); }
+    .back-link { color: var(--green); font-size: 12px; font-weight: 750; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    main { padding: 44px 0 56px; }
+    .eyebrow { color: #829087; font-size: 10px; font-weight: 750; letter-spacing: 1.4px; text-transform: uppercase; }
+    h1 { margin: 10px 0; font-size: clamp(30px, 5vw, 42px); letter-spacing: -1.2px; }
+    .intro { max-width: 700px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .notice { margin-top: 20px; padding: 13px 15px; color: #76533e; background: #f5eee4; border-radius: 9px; font-size: 11px; line-height: 1.65; }
+    .notice strong { color: #4b3b2e; }
+    .card { margin-top: 16px; padding: 21px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 26px rgba(30,48,37,.04); }
+    .card h2 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.35px; }
+    .card-intro { margin: 0 0 15px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .primary, .secondary, .danger, .share-button { min-height: 39px; padding: 0 13px; border-radius: 8px; font-size: 11px; font-weight: 750; }
+    .primary { color: white; background: var(--green); border: 1px solid var(--green); }
+    .primary:hover { background: var(--green-dark); }
+    .primary:disabled { cursor: not-allowed; opacity: .48; }
+    .secondary { color: var(--green); background: white; border: 1px solid #cdd9d0; }
+    .secondary:hover { background: var(--green-soft); }
+    .danger { color: white; background: var(--red); border: 1px solid var(--red); }
+    .danger:hover { background: #852d27; }
+    .share-button { color: var(--green); background: white; border: 1px solid #cdd9d0; }
+    .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+    .badge { padding: 6px 9px; color: var(--green); background: var(--green-soft); border-radius: 20px; font-size: 10px; font-weight: 750; }
+    .badge.waiting { color: #775a31; background: #f5f0df; }
+    .badge.live { color: #fff; background: #477a57; }
+    .invite-list { display: grid; gap: 9px; margin-top: 15px; }
+    .invite-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(90px, .7fr) auto; align-items: center; gap: 8px; padding: 10px; background: #f8f9f6; border: 1px solid #edf0ea; border-radius: 9px; }
+    .invite-name { font-size: 11px; font-weight: 750; }
+    .invite-state { margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .invite-link { width: 100%; min-width: 0; overflow: hidden; padding: 0; color: #7a857e; background: transparent; border: 0; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .invite-link:focus { outline: 2px solid #9bb4a4; outline-offset: 2px; }
+    .message { display: none; margin-top: 13px; padding: 11px 12px; color: #7b4938; background: var(--orange-soft); border-radius: 8px; font-size: 11px; line-height: 1.55; }
+    .message.show { display: block; }
+    .message.success { color: #335a3c; background: var(--green-soft); }
+    .message.error { color: #7d332c; background: #fff0ee; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .location-panel { display: none; margin-top: 14px; padding: 14px; background: #f7f8f5; border: 1px solid var(--line); border-radius: 10px; }
+    .location-panel.show { display: block; }
+    .location-coords { overflow-wrap: anywhere; font-size: 13px; font-weight: 750; }
+    .location-meta { margin-top: 6px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .map-link { display: inline-block; margin-top: 10px; color: var(--green); font-size: 11px; font-weight: 750; }
+    .steps { display: grid; gap: 9px; margin: 14px 0 0; padding-left: 19px; color: #4d5a51; font-size: 11px; line-height: 1.55; }
+    .steps li::marker { color: var(--green); font-weight: 750; }
+    .privacy { margin-top: 17px; padding-top: 13px; color: #78837b; border-top: 1px solid var(--line); font-size: 10px; line-height: 1.6; }
+    footer { padding: 15px 0 22px; color: #8a948d; border-top: 1px solid var(--line); font-size: 10px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 28px, 920px); }
+      .topbar { height: 64px; }
+      main { padding-top: 32px; }
+      .card { padding: 16px; }
+      .invite-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .invite-link { grid-column: 1; grid-row: 2; }
+      .invite-row .share-button { grid-column: 2; grid-row: 1; }
+      .invite-row .copy-button { grid-column: 2; grid-row: 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Fieldnote home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 4 20h16L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 9 2.6 5.2h-5.2L12 9Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">field<span>note</span></span>
+      </a>
+      <a class="back-link" href="index.html">← Back to Fieldnote</a>
+    </header>
+
+    <main>
+      <div class="eyebrow">Fieldnote safety tools</div>
+      <h1>Live location sharing</h1>
+      <p class="intro">Share your live location with a small, trusted group while traveling or outdoors. Sharing starts only after five invited people accept, and automatically ends after one hour.</p>
+
+      <aside class="notice"><strong>Use this thoughtfully.</strong> Location is sensitive. Send each invite privately to someone you trust. Invite links act like keys: anyone who receives a link may accept it, and Fieldnote cannot verify a person's real-world identity. Your location is not requested until you choose to start sharing. In an emergency, call local emergency services first.</aside>
+
+      <section class="card" id="startCard">
+        <h2>Create a sharing group</h2>
+        <p class="card-intro">Create five unique, single-use invitations. Share one with each trusted person. They choose whether to join; live tracking cannot start until all five have accepted.</p>
+        <button class="primary" type="button" id="createButton">Create five invitations</button>
+        <div class="message" id="startMessage" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="ownerCard" hidden>
+        <h2>Your sharing group</h2>
+        <p class="card-intro">Share each invitation privately. Each invite works once. The service counts five accepted invitations, but does not verify the identity of invitees.</p>
+        <div class="status-line">
+          <span class="badge waiting" id="memberCount">0 / 5 accepted</span>
+          <span class="badge" id="ownerStatus">Waiting for invitees</span>
+        </div>
+        <div class="invite-list" id="inviteList"></div>
+        <div class="action-row">
+          <button class="primary" type="button" id="startSharingButton" disabled>Start sharing my location</button>
+          <button class="danger" type="button" id="stopSharingButton" hidden>Stop sharing now</button>
+          <button class="secondary" type="button" id="cancelGroupButton">Cancel invitation group</button>
+        </div>
+        <div class="location-panel" id="ownerLocationPanel">
+          <div class="location-coords" id="ownerCoordinates"></div>
+          <div class="location-meta" id="ownerLocationMeta"></div>
+        </div>
+        <div class="message" id="ownerMessage" role="status" aria-live="polite"></div>
+        <div class="privacy">Your browser will ask for location permission when you start. Coordinates are relayed to the accepted group, are not displayed publicly, and are deleted when sharing stops or expires. The service stores no route history.</div>
+      </section>
+
+      <section class="card" id="recipientCard" hidden>
+        <h2>Join a location-sharing group</h2>
+        <p class="card-intro">Only accept this invitation if you trust the person who sent it. Joining lets you view their live location while the share is active; it does not share your location.</p>
+        <button class="primary" type="button" id="joinButton">Accept invitation and join</button>
+        <div class="status-line" id="recipientStatusLine" hidden><span class="badge waiting" id="recipientStatus">Waiting for the owner to start sharing</span></div>
+        <div class="location-panel" id="recipientLocationPanel">
+          <div class="location-coords" id="recipientCoordinates"></div>
+          <div class="location-meta" id="recipientLocationMeta"></div>
+          <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">Open location in map ↗</a>
+        </div>
+        <div class="message" id="recipientMessage" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="resumeCard" hidden>
+        <h2>Resume your sharing session</h2>
+        <p class="card-intro">A session for this browser is already saved. Continue to its status, or stop sharing if it is active.</p>
+        <button class="primary" type="button" id="resumeButton">Resume session</button>
+        <button class="secondary" type="button" id="forgetButton">Forget this session on this device</button>
+        <div class="message" id="resumeMessage" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="instructionsCard">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Create a group and send the five separate invitation links privately to trusted people.</li>
+          <li>Each invitee opens their own link and accepts. All five must join before the start button becomes available.</li>
+          <li>Choose to start sharing and allow location access in your browser. The group can view updates while the session is active.</li>
+          <li>Use “Stop sharing now” at any time. If you do nothing, sharing automatically expires after one hour.</li>
+        </ol>
+        <div class="privacy">Live location requires an internet connection and a secure HTTPS website. Invitation links are single-use access links, not identity verification. Do not post them publicly. Browser location accuracy and availability vary. A recipient can copy or record information they can see.</div>
+      </section>
+    </main>
+    <footer>Fieldnote · Practical knowledge. Anywhere.</footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const requiredMembers = 5;
+      const sessionKey = "fieldnote-location-session";
+      const createButton = document.getElementById("createButton");
+      const startCard = document.getElementById("startCard");
+      const ownerCard = document.getElementById("ownerCard");
+      const recipientCard = document.getElementById("recipientCard");
+      const resumeCard = document.getElementById("resumeCard");
+      const startMessage = document.getElementById("startMessage");
+      const ownerMessage = document.getElementById("ownerMessage");
+      const recipientMessage = document.getElementById("recipientMessage");
+      const resumeMessage = document.getElementById("resumeMessage");
+      const queryParams = new URLSearchParams(location.search);
+      const fragmentParams = new URLSearchParams(location.hash.slice(1));
+      const params = {
+        get: function (key) { return queryParams.get(key) || fragmentParams.get(key); }
+      };
+      let currentSession = null;
+      let statusTimer = null;
+      let locationWatch = null;
+      let lastSentAt = 0;
+      let operationInProgress = false;
+
+      function showMessage(element, message, kind) {
+        element.textContent = message;
+        element.className = "message show" + (kind ? " " + kind : "");
+      }
+
+      function clearMessage(element) {
+        element.textContent = "";
+        element.className = "message";
+      }
+
+      async function request(path, options) {
+        if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+          throw new Error("Live location works only after this app is hosted on HTTPS. Open the public Fieldnote website to continue.");
+        }
+        let response;
+        try {
+          response = await fetch(path, Object.assign({ cache: "no-store" }, options || {}));
+        } catch (error) {
+          throw new Error("Could not reach the Fieldnote sharing service. Check your internet connection and that the app is deployed with its location service.");
+        }
+        let result;
+        try {
+          result = await response.json();
+        } catch (error) {
+          throw new Error("The sharing service returned an unreadable response. Try again later.");
+        }
+        if (!response.ok) throw new Error(result.error || "The sharing request failed. Please try again.");
+        return result;
+      }
+
+      function authOptions(token, body) {
+        const headers = { "Authorization": "Bearer " + token };
+        const options = { method: body === undefined ? "GET" : "POST", headers: headers };
+        if (body !== undefined) {
+          headers["Content-Type"] = "application/json";
+          options.body = JSON.stringify(body);
+        }
+        return options;
+      }
+
+      function saveSession(session) {
+        currentSession = session;
+        try {
+          sessionStorage.setItem(sessionKey, JSON.stringify(session));
+          return true;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function forgetSession() {
+        stopPolling();
+        stopGeolocationWatch();
+        currentSession = null;
+        try {
+          sessionStorage.removeItem(sessionKey);
+        } catch (error) {
+          showMessage(startMessage, "This browser could not clear its saved session data.", "error");
+        }
+      }
+
+      function showOnly(element) {
+        startCard.hidden = element !== startCard;
+        ownerCard.hidden = element !== ownerCard;
+        recipientCard.hidden = element !== recipientCard;
+        resumeCard.hidden = element !== resumeCard;
+      }
+
+      function stopPolling() {
+        if (statusTimer !== null) {
+          window.clearInterval(statusTimer);
+          statusTimer = null;
+        }
+      }
+
+      function stopGeolocationWatch() {
+        if (locationWatch !== null && navigator.geolocation) {
+          navigator.geolocation.clearWatch(locationWatch);
+          locationWatch = null;
+        }
+      }
+
+      function inviteUrl(roomId, token) {
+        const url = new URL("location.html", location.href);
+        url.hash = new URLSearchParams({ room: roomId, invite: token }).toString();
+        return url.href;
+      }
+
+      function renderInvites(roomId, tokens) {
+        const list = document.getElementById("inviteList");
+        list.replaceChildren();
+        tokens.forEach(function (token, index) {
+          const row = document.createElement("div");
+          row.className = "invite-row";
+          const details = document.createElement("div");
+          const name = document.createElement("div");
+          name.className = "invite-name";
+          name.textContent = "Trusted person " + (index + 1);
+          const state = document.createElement("div");
+          state.className = "invite-state";
+          state.dataset.inviteIndex = String(index);
+          state.textContent = "Waiting to accept";
+          details.append(name, state);
+
+          const link = document.createElement("input");
+          link.className = "invite-link";
+          link.type = "text";
+          link.readOnly = true;
+          link.value = inviteUrl(roomId, token);
+          link.title = link.value;
+          link.setAttribute("aria-label", "Invitation link for trusted person " + (index + 1));
+
+          const copy = document.createElement("button");
+          copy.className = "share-button copy-button";
+          copy.type = "button";
+          copy.textContent = "Copy";
+          copy.addEventListener("click", async function () {
+            try {
+              await navigator.clipboard.writeText(inviteUrl(roomId, token));
+              showMessage(ownerMessage, "Invitation copied. Send it privately to trusted person " + (index + 1) + ".", "success");
+            } catch (error) {
+              showMessage(ownerMessage, "Automatic copy is unavailable. Select and copy the invitation link shown here.", "error");
+              link.select();
+              link.focus();
+            }
+          });
+
+          const share = document.createElement("button");
+          share.className = "share-button";
+          share.type = "button";
+          share.textContent = "Share";
+          share.addEventListener("click", async function () {
+            try {
+              if (!navigator.share) throw new Error("Share unavailable");
+              await navigator.share({ title: "Fieldnote location invitation", text: "You've been invited to view my live location in Fieldnote. Only accept if you trust the sender.", url: inviteUrl(roomId, token) });
+            } catch (error) {
+              if (error.name !== "AbortError") showMessage(ownerMessage, "Use Copy to send this invitation privately.", "error");
+            }
+          });
+          row.append(details, share, link, copy);
+          list.append(row);
+        });
+      }
+
+      async function refreshOwnerStatus() {
+        if (!currentSession || currentSession.role !== "owner") return;
+        try {
+          const status = await request("/api/rooms/" + encodeURIComponent(currentSession.roomId) + "/status", authOptions(currentSession.token));
+          const count = Number(status.acceptedInvites);
+          document.getElementById("memberCount").textContent = count + " / " + requiredMembers + " accepted";
+          document.getElementById("memberCount").classList.toggle("waiting", count < requiredMembers);
+          document.getElementById("ownerStatus").textContent = status.live ? "Sharing live" : (status.stopped ? "Sharing stopped" : "Waiting for invitees");
+          document.getElementById("ownerStatus").classList.toggle("live", status.live);
+          document.getElementById("startSharingButton").disabled = count < requiredMembers || status.live || status.stopped;
+          document.getElementById("stopSharingButton").hidden = !status.live;
+          document.getElementById("cancelGroupButton").hidden = status.live || status.stopped;
+          document.querySelectorAll("[data-invite-index]").forEach(function (element, index) {
+            element.textContent = status.acceptedIndexes.includes(index) ? "Accepted" : "Waiting to accept";
+          });
+          if (status.live) {
+            document.getElementById("ownerLocationPanel").classList.add("show");
+            document.getElementById("ownerLocationMeta").textContent = "Sharing will end automatically at " + new Date(status.expiresAt).toLocaleTimeString() + ".";
+            if (!locationWatch) startGeolocationWatch();
+          } else if (status.stopped || status.expired) {
+            stopGeolocationWatch();
+            stopPolling();
+            document.getElementById("ownerLocationPanel").classList.remove("show");
+            if (status.expired) {
+              forgetSession();
+              showOnly(startCard);
+              showMessage(startMessage, "This sharing session expired. Create a new group if you still need to share.", "error");
+            } else {
+              document.getElementById("ownerCoordinates").textContent = "";
+              document.getElementById("ownerLocationMeta").textContent = "";
+              document.getElementById("stopSharingButton").hidden = true;
+              document.getElementById("cancelGroupButton").hidden = true;
+            }
+          }
+        } catch (error) {
+          showMessage(ownerMessage, error.message, "error");
+          if (/expired|not found|no longer available/i.test(error.message)) {
+            forgetSession();
+            showOnly(startCard);
+            showMessage(startMessage, error.message, "error");
+          }
+        }
+      }
+
+      async function sendLocation(position) {
+        if (!currentSession || currentSession.role !== "owner") return;
+        const now = Date.now();
+        if (now - lastSentAt < 4000) return;
+        lastSentAt = now;
+        const coords = position.coords;
+        const data = { latitude: coords.latitude, longitude: coords.longitude, accuracy: coords.accuracy, timestamp: position.timestamp };
+        document.getElementById("ownerCoordinates").textContent = data.latitude.toFixed(5) + ", " + data.longitude.toFixed(5);
+        document.getElementById("ownerLocationMeta").textContent = "Accuracy about " + Math.round(data.accuracy) + " m · Updated " + new Date(data.timestamp).toLocaleTimeString();
+        try {
+          await request("/api/rooms/" + encodeURIComponent(currentSession.roomId) + "/location", authOptions(currentSession.token, data));
+        } catch (error) {
+          showMessage(ownerMessage, error.message, "error");
+        }
+      }
+
+      function startGeolocationWatch() {
+        if (!navigator.geolocation || locationWatch !== null) return;
+        locationWatch = navigator.geolocation.watchPosition(sendLocation, async function (error) {
+          stopGeolocationWatch();
+          showMessage(ownerMessage, "Location access stopped or failed (" + error.message + "). Your sharing session has been stopped.", "error");
+          try {
+            await request("/api/rooms/" + encodeURIComponent(currentSession.roomId) + "/stop", authOptions(currentSession.token, {}));
+          } catch (stopError) {
+            showMessage(ownerMessage, "Location failed: " + error.message + " The stop request also failed: " + stopError.message, "error");
+          }
+          refreshOwnerStatus();
+        }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
+      }
+
+      function renderLocation(status) {
+        const panel = document.getElementById("recipientLocationPanel");
+        const badge = document.getElementById("recipientStatus");
+        if (status.expired || status.stopped) {
+          panel.classList.remove("show");
+          document.getElementById("recipientCoordinates").textContent = "";
+          document.getElementById("recipientLocationMeta").textContent = "";
+          document.getElementById("mapLink").removeAttribute("href");
+          badge.textContent = status.expired ? "This share has expired" : "The owner stopped sharing";
+          badge.classList.remove("live");
+          badge.classList.add("waiting");
+          stopPolling();
+          forgetSession();
+          return;
+        }
+        if (!status.live) {
+          panel.classList.remove("show");
+          badge.textContent = "Waiting for the owner to start sharing";
+          badge.classList.remove("live");
+          badge.classList.add("waiting");
+          return;
+        }
+        badge.textContent = "Location sharing is live";
+        badge.classList.remove("waiting");
+        badge.classList.add("live");
+        if (!status.location) {
+          panel.classList.remove("show");
+          return;
+        }
+        const locationData = status.location;
+        document.getElementById("recipientCoordinates").textContent = locationData.latitude.toFixed(5) + ", " + locationData.longitude.toFixed(5);
+        document.getElementById("recipientLocationMeta").textContent = "Accuracy about " + Math.round(locationData.accuracy) + " m · Updated " + new Date(locationData.timestamp).toLocaleTimeString() + ". Share expires at " + new Date(status.expiresAt).toLocaleTimeString() + ".";
+        document.getElementById("mapLink").href = "https://www.google.com/maps?q=" + encodeURIComponent(locationData.latitude + "," + locationData.longitude);
+        panel.classList.add("show");
+      }
+
+      async function refreshRecipientStatus() {
+        if (!currentSession || currentSession.role !== "recipient") return;
+        try {
+          const status = await request("/api/rooms/" + encodeURIComponent(currentSession.roomId) + "/status", authOptions(currentSession.token));
+          renderLocation(status);
+        } catch (error) {
+          showMessage(recipientMessage, error.message, "error");
+          if (/expired|not found|no longer available/i.test(error.message)) {
+            document.getElementById("recipientLocationPanel").classList.remove("show");
+            document.getElementById("recipientCoordinates").textContent = "";
+            document.getElementById("recipientLocationMeta").textContent = "";
+            document.getElementById("mapLink").removeAttribute("href");
+            document.getElementById("recipientStatus").textContent = "This sharing session has ended";
+            stopPolling();
+            forgetSession();
+          }
+        }
+      }
+
+      function startPolling(role) {
+        stopPolling();
+        if (role === "owner") refreshOwnerStatus();
+        else refreshRecipientStatus();
+        statusTimer = window.setInterval(function () {
+          if (role === "owner") refreshOwnerStatus();
+          else refreshRecipientStatus();
+        }, 5000);
+      }
+
+      function showOwner(session, inviteTokens) {
+        showOnly(ownerCard);
+        clearMessage(ownerMessage);
+        renderInvites(session.roomId, inviteTokens || session.invites || []);
+        startPolling("owner");
+      }
+
+      function showRecipient(session) {
+        showOnly(recipientCard);
+        document.getElementById("joinButton").hidden = true;
+        document.getElementById("recipientStatusLine").hidden = false;
+        clearMessage(recipientMessage);
+        startPolling("recipient");
+      }
+
+      createButton.addEventListener("click", async function () {
+        if (operationInProgress) return;
+        operationInProgress = true;
+        createButton.disabled = true;
+        clearMessage(startMessage);
+        try {
+          const result = await request("/api/rooms", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+          const session = { role: "owner", roomId: result.roomId, token: result.ownerToken, invites: result.invites };
+          const saved = saveSession(session);
+          const cleanUrl = new URL(location.href);
+          cleanUrl.search = "";
+          history.replaceState(null, "", cleanUrl);
+          showOwner(session, result.invites);
+          if (!saved) showMessage(ownerMessage, "Session is available in this tab, but this browser could not save it for a refresh.", "error");
+        } catch (error) {
+          showMessage(startMessage, error.message, "error");
+        } finally {
+          operationInProgress = false;
+          createButton.disabled = false;
+        }
+      });
+
+      document.getElementById("joinButton").addEventListener("click", async function () {
+        if (operationInProgress) return;
+        const roomId = params.get("room");
+        const invite = params.get("invite");
+        if (!roomId || !invite || !/^[a-f0-9]{32}$/.test(roomId)) {
+          showMessage(recipientMessage, "This invitation link is incomplete or invalid. Ask the sender for a new one.", "error");
+          return;
+        }
+        operationInProgress = true;
+        document.getElementById("joinButton").disabled = true;
+        clearMessage(recipientMessage);
+        try {
+          const result = await request("/api/rooms/" + encodeURIComponent(roomId) + "/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ invitation: invite }) });
+          const session = { role: "recipient", roomId: roomId, token: result.participantToken };
+          const saved = saveSession(session);
+          history.replaceState(null, "", location.pathname + "?room=" + encodeURIComponent(roomId));
+          showRecipient(session);
+          if (!saved) showMessage(recipientMessage, "You joined, but this browser could not save the session for a refresh.", "error");
+        } catch (error) {
+          showMessage(recipientMessage, error.message, "error");
+          document.getElementById("joinButton").disabled = false;
+        } finally {
+          operationInProgress = false;
+        }
+      });
+
+      document.getElementById("startSharingButton").addEventListener("click", function () {
+        if (!currentSession || operationInProgress) return;
+        clearMessage(ownerMessage);
+        if (!navigator.geolocation) {
+          showMessage(ownerMessage, "This browser does not support location access. Use a supported browser on a secure HTTPS connection.", "error");
+          return;
+        }
+        operationInProgress = true;
+        document.getElementById("startSharingButton").disabled = true;
+        navigator.geolocation.getCurrentPosition(async function (position) {
+          try {
+            await request("/api/rooms/" + encodeURIComponent(currentSession.roomId) + "/start", authOptions(currentSession.token, {}));
+            lastSentAt = 0;
+            await sendLocation(position);
+            startGeolocationWatch();
+            document.getElementById("stopSharingButton").hidden = false;
+            showMessage(ownerMessage, "Location sharing is on. You can stop it at any time.", "success");
+            refreshOwnerStatus();
+          } catch (error) {
+            showMessage(ownerMessage, error.message, "error");
+            refreshOwnerStatus();
+          } finally {
+            operationInProgress = false;
+          }
+        }, function (error) {
+          operationInProgress = false;
+          refreshOwnerStatus();
+          showMessage(ownerMessage, "Location permission or position was unavailable (" + error.message + "). Sharing has not started.", "error");
+        }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+      });
+
+      document.getElementById("stopSharingButton").addEventListener("click", async function () {
+        if (!currentSession || operationInProgress) return;
+        operationInProgress = true;
+        stopGeolocationWatch();
+        document.getElementById("stopSharingButton").disabled = true;
+        try {
+          await request("/api/rooms/" + encodeURIComponent(currentSession.roomId) + "/stop", authOptions(currentSession.token, {}));
+          document.getElementById("ownerLocationPanel").classList.remove("show");
+          document.getElementById("ownerCoordinates").textContent = "";
+          document.getElementById("ownerLocationMeta").textContent = "";
+          document.getElementById("stopSharingButton").hidden = true;
+          document.getElementById("ownerStatus").textContent = "Sharing stopped";
+          stopPolling();
+          forgetSession();
+          showOnly(startCard);
+          showMessage(startMessage, "Sharing stopped. The saved location has been deleted.", "success");
+        } catch (error) {
+          showMessage(ownerMessage, "Could not confirm that sharing stopped: " + error.message + ". Keep this page open and retry; disabling location permission also prevents new updates.", "error");
+          startGeolocationWatch();
+        } finally {
+          operationInProgress = false;
+          document.getElementById("stopSharingButton").disabled = false;
+        }
+      });
+
+      document.getElementById("cancelGroupButton").addEventListener("click", async function () {
+        if (!currentSession || currentSession.role !== "owner" || operationInProgress) return;
+        operationInProgress = true;
+        document.getElementById("cancelGroupButton").disabled = true;
+        try {
+          await request("/api/rooms/" + encodeURIComponent(currentSession.roomId) + "/stop", authOptions(currentSession.token, {}));
+          forgetSession();
+          showOnly(startCard);
+          showMessage(startMessage, "Invitation group canceled. Unused invitations can no longer be accepted.", "success");
+        } catch (error) {
+          showMessage(ownerMessage, "Could not cancel this group: " + error.message, "error");
+        } finally {
+          operationInProgress = false;
+          document.getElementById("cancelGroupButton").disabled = false;
+        }
+      });
+
+      document.getElementById("resumeButton").addEventListener("click", function () {
+        if (!currentSession) return;
+        if (currentSession.role === "owner") showOwner(currentSession);
+        else showRecipient(currentSession);
+      });
+
+      document.getElementById("forgetButton").addEventListener("click", function () {
+        if (currentSession && currentSession.role === "owner") {
+          showMessage(resumeMessage, "Stop sharing from the owner session before forgetting it. Removing this browser token does not stop the group session.", "error");
+          return;
+        }
+        forgetSession();
+        showOnly(startCard);
+        clearMessage(startMessage);
+      });
+
+      try {
+        const saved = sessionStorage.getItem(sessionKey);
+        if (saved) {
+          currentSession = JSON.parse(saved);
+          if (currentSession && currentSession.role === "owner" && currentSession.roomId && currentSession.token) {
+            showOnly(resumeCard);
+          } else if (currentSession && currentSession.role === "recipient" && currentSession.roomId && currentSession.token) {
+            showRecipient(currentSession);
+          } else {
+            forgetSession();
+            showOnly(startCard);
+          }
+        } else if (params.get("room") && params.get("invite")) {
+          showOnly(recipientCard);
+        } else {
+          showOnly(startCard);
+        }
+      } catch (error) {
+        showOnly(startCard);
+        showMessage(startMessage, "The saved session could not be read. You can create or accept an invitation again.", "error");
+      }
+
+      window.addEventListener("pagehide", stopGeolocationWatch);
+    }());
+  </script>
+</body>
+</html>

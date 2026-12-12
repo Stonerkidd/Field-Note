@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <meta name="description" content="Ten practical tutorials covering emergency first steps and outdoor survival skills.">
+  <meta name="robots" content="index, follow">
+  <title>Emergency & Survival Tutorials — Fieldnote</title>
+  <style>
+    :root {
+      --ink: #1c2924; --muted: #6b7770; --paper: #f5f5f0; --white: #fff;
+      --line: #e6e9e1; --green: #234f3d; --green-soft: #e8efe8;
+      --orange: #e2744c; --orange-soft: #fff0e9;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; }
+    .page { width: min(100% - 40px, 1050px); margin: 0 auto; }
+    .topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 11px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .brand-name { font-size: 19px; font-weight: 750; letter-spacing: -.7px; }
+    .brand-name span { color: var(--green); }
+    .back-link { color: var(--green); font-size: 12px; font-weight: 750; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    main { padding: 48px 0 62px; }
+    .eyebrow { color: #819087; font-size: 10px; font-weight: 750; letter-spacing: 1.4px; text-transform: uppercase; }
+    h1 { margin: 10px 0; font-size: clamp(30px, 5vw, 43px); letter-spacing: -1.3px; }
+    .intro { max-width: 700px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .section { scroll-margin-top: 20px; margin-top: 37px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .section-kicker { margin-bottom: 5px; color: #8c9890; font-size: 9px; font-weight: 750; letter-spacing: 1.3px; text-transform: uppercase; }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.5px; }
+    .section-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .jump-links { display: flex; gap: 8px; }
+    .jump-links a { padding: 8px 11px; color: var(--green); background: var(--green-soft); border-radius: 8px; font-size: 10px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .tutorial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .tutorial { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+    .tutorial summary { display: grid; grid-template-columns: 39px minmax(0, 1fr) 18px; align-items: center; gap: 12px; padding: 15px; list-style: none; cursor: pointer; }
+    .tutorial summary::-webkit-details-marker { display: none; }
+    .tutorial summary::after { content: "+"; color: var(--green); font-size: 18px; text-align: center; }
+    .tutorial[open] summary::after { content: "−"; }
+    .tutorial summary:hover { background: #fbfcfa; }
+    .tutorial-icon { width: 39px; height: 39px; display: grid; place-items: center; background: var(--orange-soft); border-radius: 10px; font-size: 18px; }
+    .survival .tutorial-icon { background: var(--green-soft); }
+    .tutorial-title { display: block; font-size: 12px; font-weight: 750; }
+    .tutorial-summary { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .tutorial-body { padding: 0 16px 16px 66px; }
+    .tutorial-body ol { display: grid; gap: 8px; margin: 0; padding-left: 16px; color: #45534a; font-size: 10px; line-height: 1.55; }
+    .tutorial-body li::marker { color: var(--green); font-weight: 750; }
+    .caution { margin-top: 11px; padding: 9px 10px; color: #78503e; background: #fff6f1; border-radius: 7px; font-size: 9px; line-height: 1.55; }
+    .disclaimer { margin-top: 30px; padding: 14px 16px; color: #6f766a; background: #eceee8; border-radius: 9px; font-size: 10px; line-height: 1.65; }
+    .disclaimer strong { color: #3e4b43; }
+    footer { padding: 16px 0 23px; color: #8a948d; border-top: 1px solid var(--line); font-size: 10px; }
+    @media (max-width: 640px) {
+      .page { width: min(100% - 30px, 1050px); }
+      .topbar { height: 64px; }
+      main { padding-top: 34px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .tutorial-grid { grid-template-columns: 1fr; }
+      .jump-links { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Fieldnote home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 4 20h16L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 9 2.6 5.2h-5.2L12 9Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">field<span>note</span></span>
+      </a>
+      <a class="back-link" href="index.html#skills">← Back to essential skills</a>
+    </header>
+    <main>
+      <div class="eyebrow">Fieldnote learning library</div>
+      <h1>Emergency & survival tutorials</h1>
+      <p class="intro">Ten short, practical tutorials to help you prepare and make a safer first response. Open a topic to read its steps. Learn hands-on skills from qualified instructors before you need them.</p>
+
+      <section class="section" id="emergency-tutorials">
+        <div class="section-head">
+          <div><div class="section-kicker">First response</div><h2>5 emergency tutorials</h2><p>Prioritize scene safety, professional help, and dispatcher instructions.</p></div>
+          <nav class="jump-links" aria-label="Tutorial categories">
+            <a href="#emergency-tutorials">Emergency response</a><a href="#survival-tutorials">Survival skills</a>
+          </nav>
+        </div>
+        <div class="tutorial-grid">
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">📞</span><span><span class="tutorial-title">1. Make a safe emergency call</span><span class="tutorial-summary">Get responders the information they need.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Move to a safer location if you can do so without creating more danger. Do not enter a hazardous scene.</li>
+              <li>Call your local emergency number. If you cannot call, ask a specific person nearby to call.</li>
+              <li>Give the exact location first, then explain what happened, how many people need help, and any immediate hazards.</li>
+              <li>Answer questions, stay on the line, and follow the dispatcher’s instructions. Send someone to guide responders if it is safe.</li>
+            </ol><div class="caution"><strong>Before travel:</strong> Save local emergency numbers; they vary between countries and regions.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">🩹</span><span><span class="tutorial-title">2. Respond to severe bleeding</span><span class="tutorial-summary">Call for urgent help and apply firm pressure.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Check that the scene is safe. Call emergency services or ask someone nearby to call.</li>
+              <li>Use gloves or a clean barrier if available. Press firmly and continuously on the wound with clean cloth or gauze.</li>
+              <li>If blood comes through, add more material on top without removing the first layer. Keep pressure steady.</li>
+              <li>Keep the person still and warm. Stay with them and monitor their condition until help arrives.</li>
+            </ol><div class="caution">Do not remove an embedded object. Press around it and wait for professional help. Use a tourniquet only if trained or directed by emergency professionals.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">🫁</span><span><span class="tutorial-title">3. Help an unresponsive adult</span><span class="tutorial-summary">Check breathing, call, and use an AED if available.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Check for danger. Speak loudly and tap the person’s shoulder; check for normal breathing for no more than 10 seconds.</li>
+              <li>If unresponsive and not breathing normally, call emergency services on speaker or direct someone to call and bring an AED.</li>
+              <li>Begin CPR if you can. For an adult, push hard and fast in the center of the chest; follow the dispatcher’s guidance.</li>
+              <li>Turn on an AED as soon as it arrives and follow its spoken prompts. Continue until help takes over or the person responds normally.</li>
+            </ol><div class="caution">Gasping is not normal breathing. CPR courses provide vital practice; follow local training and dispatcher instructions.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">♨️</span><span><span class="tutorial-title">4. Cool a thermal burn</span><span class="tutorial-summary">Cool the area promptly and protect it loosely.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Make sure the heat source is no longer a danger. For a serious burn, call emergency services.</li>
+              <li>Cool the burn under cool, clean running water for 20 minutes if available. Avoid ice or very cold water.</li>
+              <li>Remove jewelry and loose clothing near the area before swelling begins; do not pull away anything stuck to the skin.</li>
+              <li>After cooling, cover loosely with a clean, non-fluffy dressing or material. Seek medical care for serious burns or burns to the face, hands, genitals, major joints, or a child.</li>
+            </ol><div class="caution">Do not apply butter, oils, or creams. If unsure how serious the burn is, contact a medical professional.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">⏱️</span><span><span class="tutorial-title">5. Keep someone safer during a seizure</span><span class="tutorial-summary">Protect them from injury; never restrain them.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Stay calm, clear nearby hazards, cushion the person’s head, and loosen tight clothing around the neck.</li>
+              <li>Time the seizure. Do not hold them down and do not put anything in their mouth.</li>
+              <li>When the movements stop, check breathing. If they are breathing, place them on their side when safe and stay with them.</li>
+              <li>Call emergency services if it is their first seizure, lasts 5 minutes or more, repeats without recovery, causes injury, occurs in water, or they have trouble breathing or waking.</li>
+            </ol><div class="caution">Follow an existing seizure action plan if one is available, and do not give food, drink, or medication by mouth during the seizure.</div></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section survival" id="survival-tutorials">
+        <div class="section-head">
+          <div><div class="section-kicker">Outdoor readiness</div><h2>5 survival skills tutorials</h2><p>Simple habits for planning, orientation, shelter, water, and signaling.</p></div>
+          <nav class="jump-links" aria-label="Tutorial categories">
+            <a href="#emergency-tutorials">Emergency response</a><a href="#survival-tutorials">Survival skills</a>
+          </nav>
+        </div>
+        <div class="tutorial-grid">
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">🗺️</span><span><span class="tutorial-title">1. Plan a trip and check in</span><span class="tutorial-summary">Make it easier for someone to help if plans change.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Check official weather, route conditions, daylight, local alerts, and any permits or closures.</li>
+              <li>Share your route, companions, start time, and expected return with a trusted person.</li>
+              <li>Agree on a check-in time and what that person should do if you miss it.</li>
+              <li>Carry essential supplies for the route and tell your contact if your plan changes.</li>
+            </ol><div class="caution">For remote or hazardous routes, seek local expert advice and do not go alone unless properly equipped and experienced.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">🧭</span><span><span class="tutorial-title">2. Navigate with map and landmarks</span><span class="tutorial-summary">Check position before a small error becomes a big detour.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Before setting out, review your route on a paper map and save an offline map on your phone.</li>
+              <li>Notice distinct landmarks and confirm direction at trail junctions rather than guessing.</li>
+              <li>Carry a compass and learn to use it with your map; do not rely on phone signal or battery alone.</li>
+              <li>If disoriented, stop somewhere safe, retrace only if certain, and contact your trip contact or local rescue service.</li>
+            </ol><div class="caution">Do not take an unfamiliar shortcut or continue into worsening weather to stay on schedule.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">💧</span><span><span class="tutorial-title">3. Plan for safe drinking water</span><span class="tutorial-summary">Carry enough and use treatment suited to the source.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Estimate water needs for your route, weather, activity, and group, then carry a reserve where practical.</li>
+              <li>Prefer sealed or officially treated water. Avoid drinking untreated water from streams, lakes, or unknown sources.</li>
+              <li>When you must treat water, use current local public-health advice and a method appropriate to likely germs.</li>
+              <li>If chemical contamination, fuel, or harmful algae may be present, do not assume boiling or a basic filter makes it safe; find another source and seek local advice.</li>
+            </ol><div class="caution">Water treatment instructions depend on location and contamination risk. Check official health guidance before a trip.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">⛺</span><span><span class="tutorial-title">4. Choose shelter and stay warm</span><span class="tutorial-summary">Reduce exposure while avoiding new hazards.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>Choose a spot away from flood channels, unstable slopes, falling branches, and other immediate hazards.</li>
+              <li>Get out of wind and rain. Use dry layers and insulate yourself from cold ground.</li>
+              <li>Keep clothing dry and protect exposed skin from sun, wind, and cold.</li>
+              <li>Check each other for worsening cold- or heat-related symptoms and seek help early.</li>
+            </ol><div class="caution">Never use a stove, charcoal, or fuel-burning heater inside a tent, vehicle, or enclosed shelter; carbon monoxide can be deadly.</div></div>
+          </details>
+          <details class="tutorial">
+            <summary><span class="tutorial-icon" aria-hidden="true">📣</span><span><span class="tutorial-title">5. Signal for help and manage supplies</span><span class="tutorial-summary">Be visible, conserve power, and stay organized.</span></span></summary>
+            <div class="tutorial-body"><ol>
+              <li>If you need rescue, contact local emergency services when possible and share your location and condition.</li>
+              <li>Stay in a safe, visible place if rescuers are looking for you. Use a whistle, flashlight, bright clothing, or other signals if available.</li>
+              <li>Keep your phone dry and warm; lower screen brightness and use battery-saving mode while keeping it available for calls.</li>
+              <li>Keep people together, take stock of water, food, warmth, and first aid, and make a plan for the next check-in.</li>
+            </ol><div class="caution">Do not move into a more dangerous area to improve visibility. Use fires or flares only where legal, trained, and safe from wildfire risk.</div></div>
+          </details>
+        </div>
+      </section>
+      <aside class="disclaimer"><strong>Safety note:</strong> These tutorials are general education, not a substitute for emergency services, professional medical care, current local advice, or hands-on training. In an immediate life-threatening emergency, contact your local emergency number and follow the dispatcher’s instructions.</aside>
+    </main>
+    <footer><a class="back-link" href="index.html">← Return to Fieldnote</a></footer>
+  </div>
+</body>
+</html>

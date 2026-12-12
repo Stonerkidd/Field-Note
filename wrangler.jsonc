@@ -1,0 +1,25 @@
+{
+  "name": "fieldnote-location",
+  "main": "src/location-worker.js",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "exclude": ["**/node_modules/**", "**/.git/**", "**/src/**", "**/*.md", "**/wrangler.jsonc"]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LOCATION_ROOM",
+        "class_name": "LocationRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["LocationRoom"]
+    }
+  ]
+}

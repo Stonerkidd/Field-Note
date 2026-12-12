@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <meta name="description" content="Practical emergency guidance, outdoor skills, preparedness tools, and consent-based live location sharing for travelers and everyday life.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fieldnote — Ready when it matters">
+  <meta property="og:description" content="Practical emergency guidance, survival skills, preparedness tools, and consent-based live location sharing.">
+  <title>Fieldnote — Ready when it matters</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2924;
+      --muted: #6b7770;
+      --paper: #f5f5f0;
+      --white: #fff;
+      --line: #e6e9e1;
+      --green: #234f3d;
+      --green-dark: #193d2e;
+      --green-soft: #e8efe8;
+      --orange: #e2744c;
+      --orange-soft: #fff0e9;
+      --shadow: 0 14px 40px rgba(30, 48, 37, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .app-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; max-width: 1600px; margin: 0 auto; }
+
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; padding: 28px 20px;
+      display: flex; flex-direction: column; background: var(--white); border-right: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 36px; text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 12px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .brand-name { font-size: 19px; font-weight: 750; letter-spacing: -.7px; }
+    .brand-name span { color: var(--green); }
+    .nav-label { padding: 0 10px 11px; color: #9aa39d; font-size: 10px; font-weight: 750; letter-spacing: 1.4px; text-transform: uppercase; }
+    .nav-links { display: grid; gap: 5px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px;
+      color: #66736b; font-size: 13px; font-weight: 600; text-decoration: none; border-radius: 10px;
+      transition: background .18s, color .18s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--green-dark); background: var(--green-soft); }
+    .nav-icon { width: 20px; font-size: 16px; text-align: center; }
+    .sidebar-spacer { flex: 1; }
+    .sidebar-note { padding: 16px; color: #fff; background: var(--green); border-radius: 15px; }
+    .sidebar-note .note-kicker { color: #bfd1c5; font-size: 10px; font-weight: 750; letter-spacing: 1.3px; text-transform: uppercase; }
+    .sidebar-note p { margin: 9px 0 13px; font-size: 13px; line-height: 1.55; }
+    .sidebar-note button { padding: 0; color: #fff; font-size: 12px; font-weight: 700; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .sidebar-foot { padding: 20px 8px 2px; color: #9aa39d; font-size: 11px; line-height: 1.5; }
+
+    main { min-width: 0; padding: 0 48px 56px; }
+    .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .breadcrumb { color: var(--muted); font-size: 12px; }
+    .breadcrumb strong { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; top: 11px; left: 12px; width: 17px; height: 17px; color: #87918a; }
+    .search { width: 224px; height: 40px; padding: 0 12px 0 37px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; outline: none; }
+    .search:focus { border-color: #9bb4a4; box-shadow: 0 0 0 3px rgba(35, 79, 61, .08); }
+    .top-help { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 13px; color: #fff; background: var(--orange); border: 0; border-radius: 10px; font-size: 12px; font-weight: 750; box-shadow: 0 5px 12px rgba(226, 116, 76, .2); }
+    .top-help:hover { background: #d7653d; }
+
+    .hero {
+      position: relative; overflow: hidden; min-height: 258px; margin: 30px 0 34px; padding: 36px 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 28px; color: white;
+      background: var(--green); border-radius: 20px;
+    }
+    .hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: 6%; top: -190px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.025); pointer-events: none; }
+    .hero-copy { z-index: 1; max-width: 510px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: #c1d5c7; font-size: 10px; font-weight: 750; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; background: #efa47f; border-radius: 50%; }
+    h1 { margin: 14px 0 12px; font-size: clamp(29px, 3.5vw, 43px); letter-spacing: -1.6px; line-height: 1.08; }
+    .hero-copy p { max-width: 430px; margin: 0; color: #d1dfd5; font-size: 14px; line-height: 1.65; }
+    .hero-actions { display: flex; gap: 10px; margin-top: 21px; }
+    .button-light, .button-quiet { min-height: 42px; padding: 0 15px; border-radius: 9px; font-size: 12px; font-weight: 750; }
+    .button-light { color: var(--green-dark); background: #fff; border: 1px solid #fff; }
+    .button-light:hover { background: #edf3ee; }
+    .button-quiet { color: white; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.2); }
+    .button-quiet:hover { background: rgba(255,255,255,.16); }
+    .hero-art { position: relative; z-index: 1; flex: 0 0 190px; height: 170px; display: grid; place-items: center; }
+    .art-disc { width: 145px; height: 145px; display: grid; place-items: center; color: #f5c29e; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 50%; }
+    .art-disc svg { width: 92px; height: 92px; }
+    .art-tag { position: absolute; right: -2px; bottom: 1px; padding: 9px 11px; color: var(--ink); background: #fff; border-radius: 9px; font-size: 10px; font-weight: 750; box-shadow: var(--shadow); }
+
+    .section { scroll-margin-top: 20px; margin: 0 0 38px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 17px; }
+    .section-kicker { margin-bottom: 6px; color: #8c9890; font-size: 10px; font-weight: 750; letter-spacing: 1.35px; text-transform: uppercase; }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.55px; }
+    .section-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .text-link { padding: 6px 0; color: var(--green); background: none; border: 0; font-size: 12px; font-weight: 750; text-decoration: none; }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .emergency-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .emergency-card {
+      min-height: 155px; padding: 17px; text-align: left; color: var(--ink); background: #fff; border: 1px solid var(--line);
+      border-radius: 13px; box-shadow: 0 4px 14px rgba(30,48,37,.025); transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .emergency-card:hover { transform: translateY(-2px); border-color: #c8d6cb; box-shadow: var(--shadow); }
+    .card-icon { width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 13px; background: var(--orange-soft); border-radius: 10px; font-size: 17px; }
+    .emergency-card:nth-child(2) .card-icon, .emergency-card:nth-child(4) .card-icon { background: #edf2e8; }
+    .emergency-card strong { display: block; font-size: 13px; }
+    .emergency-card span:last-child { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .services-panel { padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .services-controls { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 10px; align-items: end; }
+    .services-field label { display: block; margin-bottom: 7px; color: #647168; font-size: 10px; font-weight: 750; }
+    .services-select { width: 100%; height: 42px; padding: 0 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; outline: none; }
+    .services-select:focus { border-color: #9bb4a4; box-shadow: 0 0 0 3px rgba(35,79,61,.08); }
+    .services-location { height: 42px; padding: 0 14px; color: #fff; background: var(--green); border: 0; border-radius: 9px; font-size: 11px; font-weight: 750; }
+    .number-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .number-card { min-height: 86px; padding: 13px; background: #f7f8f4; border: 1px solid #edf0e8; border-radius: 10px; }
+    .number-card span { display: block; color: #7a867e; font-size: 9px; font-weight: 750; letter-spacing: .7px; text-transform: uppercase; }
+    .number-card strong { display: block; margin: 7px 0 9px; font-size: 18px; }
+    .number-card a { color: var(--green); font-size: 11px; font-weight: 750; text-decoration: none; }
+    .facility-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+    .facility-toolbar h3 { margin: 0; font-size: 13px; }
+    .facility-status { color: var(--muted); font-size: 10px; }
+    .facility-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 11px; }
+    .facility-card { min-height: 118px; padding: 13px; border: 1px solid var(--line); border-radius: 10px; }
+    .facility-type { display: inline-block; margin-bottom: 8px; padding: 4px 7px; color: #526457; background: #edf2e8; border-radius: 5px; font-size: 8px; font-weight: 750; text-transform: uppercase; letter-spacing: .5px; }
+    .facility-card h4 { margin: 0 0 6px; font-size: 12px; }
+    .facility-card p { margin: 0 0 9px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .facility-card a { color: var(--green); font-size: 10px; font-weight: 750; text-decoration: none; }
+    .services-empty { grid-column: 1 / -1; padding: 18px; color: var(--muted); text-align: center; background: #f7f8f4; border-radius: 9px; font-size: 11px; }
+
+    .quick-row { display: grid; grid-template-columns: 1.12fr .88fr; gap: 14px; }
+    .quick-card { padding: 19px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .quick-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .quick-title { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 750; }
+    .quick-title .card-icon { flex: 0 0 36px; margin: 0; background: var(--green-soft); }
+    .quick-card p { margin: 12px 0 13px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .check-list { display: grid; gap: 9px; }
+    .check-item { display: flex; align-items: flex-start; gap: 9px; color: #4b5950; font-size: 11px; line-height: 1.45; cursor: pointer; }
+    .check-item input { width: 14px; height: 14px; flex: 0 0 14px; margin: 0; accent-color: var(--green); }
+    .check-item:has(input:checked) span { color: #8a948d; text-decoration: line-through; }
+    .check-progress { padding: 5px 8px; color: var(--green); background: var(--green-soft); border-radius: 20px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .kit-progress { height: 4px; margin-top: 14px; overflow: hidden; background: #edf0ea; border-radius: 4px; }
+    .kit-progress span { display: block; width: 0; height: 100%; background: #6b9878; border-radius: inherit; transition: width .2s; }
+    .mini-tip { display: flex; gap: 11px; padding: 11px; color: #5b654d; background: #f4f4e9; border-radius: 10px; font-size: 11px; line-height: 1.5; }
+    .mini-tip b { color: var(--ink); }
+    .trip-alarm { margin-top: 13px; padding: 12px; background: #fff8f3; border: 1px solid #f2dcd1; border-radius: 10px; }
+    .trip-alarm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .trip-alarm-copy { min-width: 0; }
+    .trip-alarm-copy strong { display: block; font-size: 11px; }
+    .trip-alarm-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .trip-alarm-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+    .trip-button { min-height: 34px; padding: 0 10px; color: #fff; background: var(--orange); border: 0; border-radius: 8px; font-size: 10px; font-weight: 750; }
+    .trip-button.stop { display: none; color: #6b5549; background: #f1e7df; }
+    .trip-alarm.running .trip-button.start { display: none; }
+    .trip-alarm.running .trip-button.stop { display: inline-block; }
+
+    .skills-head { align-items: center; }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 15px; }
+    .filter-chip { padding: 7px 11px; color: #637067; background: transparent; border: 1px solid #dfe4dc; border-radius: 20px; font-size: 10px; font-weight: 700; }
+    .filter-chip:hover, .filter-chip.selected { color: #fff; background: var(--green); border-color: var(--green); }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .skill-card { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 13px; transition: transform .18s, box-shadow .18s; }
+    .skill-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .skill-top { height: 98px; display: flex; align-items: center; justify-content: center; position: relative; background: #eaf0e8; }
+    .skill-card:nth-child(3n+2) .skill-top { background: #f4eee5; }
+    .skill-card:nth-child(3n) .skill-top { background: #e9eff1; }
+    .skill-emoji { font-size: 34px; filter: saturate(.8); }
+    .skill-tag { position: absolute; left: 12px; top: 11px; padding: 5px 7px; color: #526457; background: rgba(255,255,255,.78); border-radius: 5px; font-size: 9px; font-weight: 750; text-transform: uppercase; letter-spacing: .5px; }
+    .skill-body { padding: 14px; }
+    .skill-body h3 { margin: 0; font-size: 13px; letter-spacing: -.2px; }
+    .skill-body p { min-height: 34px; margin: 7px 0 13px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .skill-open { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 0 0; color: var(--green); background: none; border: 0; border-top: 1px solid #eff1ed; font-size: 10px; font-weight: 750; }
+    .skill-open span { font-size: 16px; line-height: 10px; }
+    .empty-state { display: none; padding: 30px; color: var(--muted); text-align: center; background: #fff; border: 1px dashed #dfe4dc; border-radius: 12px; font-size: 13px; }
+
+    .footer-note { margin-top: 42px; padding: 15px 17px; color: #707b73; background: #eceee8; border-radius: 10px; font-size: 10px; line-height: 1.6; }
+    .footer-note strong { color: #445148; }
+
+    .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(18,30,23,.54); backdrop-filter: blur(3px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(100%, 520px); max-height: min(86vh, 700px); overflow: auto; padding: 24px; background: #fff; border-radius: 17px; box-shadow: 0 25px 80px rgba(0,0,0,.2); animation: rise .2s ease-out; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+    .modal-label { margin-bottom: 6px; color: #8d9991; font-size: 9px; font-weight: 750; letter-spacing: 1.4px; text-transform: uppercase; }
+    .modal h2 { font-size: 23px; }
+    .modal-close { width: 32px; height: 32px; color: #69756d; background: #f1f3ef; border: 0; border-radius: 9px; font-size: 19px; }
+    .modal-description { margin: 14px 0; color: #68746c; font-size: 12px; line-height: 1.6; }
+    .modal-alert { margin: 14px 0; padding: 11px 12px; color: #7d4938; background: var(--orange-soft); border-radius: 9px; font-size: 11px; line-height: 1.5; }
+    .modal ol, .modal ul { display: grid; gap: 11px; margin: 17px 0; padding-left: 21px; color: #3e4b43; font-size: 12px; line-height: 1.6; }
+    .modal li::marker { color: var(--green); font-weight: 750; }
+    .modal-footer { margin-top: 18px; padding-top: 14px; color: #7b867e; border-top: 1px solid var(--line); font-size: 10px; line-height: 1.55; }
+    .modal-action { margin-top: 15px; padding: 10px 13px; color: #fff; background: var(--green); border: 0; border-radius: 8px; font-size: 11px; font-weight: 750; }
+    .toast { position: fixed; z-index: 20; left: 50%; bottom: 24px; max-width: calc(100% - 32px); padding: 11px 15px; color: #fff; background: #293a30; border-radius: 9px; font-size: 11px; box-shadow: var(--shadow); opacity: 0; transform: translate(-50%, 10px); transition: .2s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1050px) {
+      main { padding-right: 28px; padding-left: 28px; }
+      .sidebar { width: 220px; }
+      .app-shell { grid-template-columns: 220px minmax(0, 1fr); }
+      .emergency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .app-shell { display: block; padding-bottom: 64px; }
+      .sidebar { position: fixed; z-index: 5; top: auto; right: 0; bottom: 0; left: 0; width: 100%; height: 62px; padding: 5px 8px; border-top: 1px solid var(--line); border-right: 0; }
+      .brand, .nav-label, .sidebar-spacer, .sidebar-note, .sidebar-foot { display: none; }
+      .nav-links { height: 100%; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+      .nav-link { min-height: 50px; padding: 4px 2px; flex-direction: column; justify-content: center; gap: 2px; font-size: 9px; }
+      .nav-icon { width: auto; font-size: 16px; }
+      main { padding: 0 20px 38px; }
+      .topbar { height: 64px; }
+      .breadcrumb { display: none; }
+      .top-actions { width: 100%; }
+      .search-wrap { flex: 1; }
+      .search { width: 100%; }
+      .top-help { padding: 0 10px; font-size: 11px; }
+      .hero { min-height: 240px; margin: 20px 0 28px; padding: 27px 24px; }
+      .hero-art { flex-basis: 110px; height: 120px; }
+      .art-disc { width: 95px; height: 95px; }
+      .art-disc svg { width: 62px; height: 62px; }
+      .art-tag { right: -8px; bottom: -1px; font-size: 8px; }
+      .hero-copy p { font-size: 12px; }
+      .hero-actions { flex-wrap: wrap; }
+      .button-light, .button-quiet { min-height: 39px; padding: 0 11px; font-size: 10px; }
+      .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      main { padding-right: 15px; padding-left: 15px; }
+      .hero { padding: 24px 20px; }
+      .hero-art { flex-basis: 65px; width: 65px; }
+      .art-disc { width: 67px; height: 67px; }
+      .art-disc svg { width: 45px; height: 45px; }
+      .art-tag { right: -9px; bottom: -9px; padding: 6px; }
+      h1 { font-size: 30px; }
+      .hero-copy p { max-width: 275px; }
+      .emergency-grid { gap: 9px; }
+      .emergency-card { min-height: 143px; padding: 13px; }
+      .section-heading { align-items: flex-start; }
+      .section-heading > .text-link { margin-top: 19px; white-space: nowrap; }
+      .skill-grid { gap: 9px; }
+      .skill-top { height: 82px; }
+      .skill-body { padding: 11px; }
+      .skill-body p { min-height: 46px; }
+      .modal { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Fieldnote home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 4 20h16L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 9 2.6 5.2h-5.2L12 9Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">field<span>note</span></span>
+      </a>
+      <div class="nav-label">Your guide</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Overview</a>
+        <a class="nav-link" href="#emergencies"><span class="nav-icon">✚</span>Emergency guide</a>
+        <a class="nav-link" href="#services"><span class="nav-icon">☎</span>Emergency contacts</a>
+        <a class="nav-link" href="#skills"><span class="nav-icon">◈</span>Essential skills</a>
+        <a class="nav-link" href="location.html"><span class="nav-icon">⌖</span>Live location</a>
+        <a class="nav-link" href="#kit"><span class="nav-icon">▣</span>My go-bag</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <div class="note-kicker">A small reminder</div>
+        <p>Preparation is a practice, not a prediction.</p>
+        <button type="button" id="shareButton">Share this guide ↗</button>
+      </div>
+      <div class="sidebar-foot">A calm head is your most important tool.<br>Save key information before you travel.</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">Field guide <span aria-hidden="true">/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <label class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="searchInput" class="search" type="search" placeholder="Search guides..." aria-label="Search emergency and skill guides">
+          </label>
+          <button type="button" class="top-help" id="helpButton"><span aria-hidden="true">✚</span> Get help</button>
+        </div>
+      </header>
+
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Practical knowledge. Anywhere.</div>
+          <h1>Ready when<br>it matters.</h1>
+          <p>Clear, steady guidance for the unexpected — at home, on the road, or out in the wild.</p>
+          <div class="hero-actions">
+            <button type="button" class="button-light" id="emergencyButton">Emergency steps <span aria-hidden="true">→</span></button>
+            <button type="button" class="button-quiet" id="skillsButton">Explore essential skills</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-disc">
+            <svg viewBox="0 0 100 100" fill="none"><path d="m50 10 34 70H16L50 10Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 10v70M16 80h68M36 58l14-28 14 28H36Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="50" cy="65" r="3" fill="currentColor"/></svg>
+          </div>
+          <div class="art-tag">STAY CALM · THINK CLEAR</div>
+        </div>
+      </section>
+
+      <section class="section" id="emergencies">
+        <div class="section-heading">
+          <div><div class="section-kicker">Start here</div><h2>When every second counts</h2><p class="section-subtitle">A few clear steps can make a real difference.</p></div>
+          <button type="button" class="text-link" id="allEmergencies">See all guides ↗</button>
+        </div>
+        <div class="emergency-grid" id="emergencyGrid"></div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-heading">
+          <div><div class="section-kicker">Worldwide directory</div><h2>Emergency contacts</h2><p class="section-subtitle">Country numbers and named facilities from live public map data.</p></div>
+        </div>
+        <div class="services-panel">
+          <div class="services-controls">
+            <div class="services-field">
+              <label for="countrySelect">Country</label>
+              <select class="services-select" id="countrySelect"></select>
+            </div>
+            <button type="button" class="services-location" id="useLocation">Use my location</button>
+          </div>
+          <div class="number-grid" id="numberGrid">
+            <div class="services-empty">Select a country to view emergency numbers.</div>
+          </div>
+          <div class="facility-toolbar">
+            <h3>Nearby fire, police and hospitals</h3>
+            <span class="facility-status" id="facilityStatus">Select a country or use your location</span>
+          </div>
+          <div class="facility-grid" id="facilityGrid">
+            <div class="services-empty">Facility names and addresses will appear here.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="kit">
+        <div class="section-heading">
+          <div><div class="section-kicker">Be prepared</div><h2>Your go-bag essentials</h2><p class="section-subtitle">A simple starting point for a personal emergency kit.</p></div>
+          <span class="check-progress" id="kitCount">0 / 6 packed</span>
+        </div>
+        <div class="quick-row">
+          <div class="quick-card">
+            <div class="quick-card-head">
+              <div class="quick-title"><span class="card-icon" aria-hidden="true">🎒</span> Pack the basics</div>
+            </div>
+            <p>Adapt this list for your destination, climate, health needs, and local advice.</p>
+            <div class="check-list" id="kitChecklist">
+              <label class="check-item"><input type="checkbox" data-kit="water"><span>Water and a way to make water safer</span></label>
+              <label class="check-item"><input type="checkbox" data-kit="food"><span>Non-perishable food and a manual opener</span></label>
+              <label class="check-item"><input type="checkbox" data-kit="light"><span>Flashlight and spare batteries</span></label>
+              <label class="check-item"><input type="checkbox" data-kit="firstaid"><span>First-aid supplies and personal medication</span></label>
+              <label class="check-item"><input type="checkbox" data-kit="power"><span>Phone charger, power bank, and emergency contacts</span></label>
+              <label class="check-item"><input type="checkbox" data-kit="layers"><span>Warm layer, rain protection, and a whistle</span></label>
+            </div>
+            <div class="kit-progress" aria-label="Go-bag checklist progress"><span id="kitProgress"></span></div>
+          </div>
+          <div class="quick-card">
+            <div class="quick-card-head"><div class="quick-title"><span class="card-icon" aria-hidden="true">📍</span> Before you head out</div></div>
+            <p>Small preparations make it easier for others to help if plans change.</p>
+            <div class="mini-tip"><span aria-hidden="true">✓</span><span><b>Share your plan.</b> Tell someone where you're going and when you'll check in.</span></div>
+            <div style="height:9px"></div>
+            <div class="mini-tip"><span aria-hidden="true">✓</span><span><b>Save local numbers.</b> Know the local emergency number and nearest medical facility.</span></div>
+            <div style="height:9px"></div>
+            <div class="mini-tip"><span aria-hidden="true">✓</span><span><b>Check conditions.</b> Review weather, transport, and local safety guidance.</span></div>
+            <div class="trip-alarm" id="tripAlarm">
+              <div class="trip-alarm-row">
+                <div class="trip-alarm-copy">
+                  <strong id="tripAlarmTitle">Trip go-bag reminder</strong>
+                  <span id="tripAlarmStatus">Rings every 5 minutes for 30 minutes</span>
+                </div>
+                <div class="trip-alarm-actions">
+                  <button type="button" class="trip-button start" id="startTripAlarm">Start trip</button>
+                  <button type="button" class="trip-button stop" id="stopTripAlarm">Stop</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-heading skills-head">
+          <div><div class="section-kicker">Build confidence</div><h2>Essential skills</h2><p class="section-subtitle">Learn the basics before you need them.</p></div>
+          <button type="button" class="text-link" id="clearSearch">Clear search</button>
+        </div>
+        <div class="filters" role="group" aria-label="Filter skill guides">
+          <button class="filter-chip selected" type="button" data-filter="all">All skills</button>
+          <button class="filter-chip" type="button" data-filter="first aid">First aid</button>
+          <button class="filter-chip" type="button" data-filter="outdoors">Outdoors</button>
+          <button class="filter-chip" type="button" data-filter="preparedness">Preparedness</button>
+        </div>
+        <div class="skill-grid" id="skillGrid"></div>
+        <div class="empty-state" id="emptyState">No guides match that search. Try another word or category.</div>
+        <a class="text-link" href="tutorials.html">Explore 10 step-by-step tutorials →</a>
+      </section>
+
+      <div class="footer-note"><strong>Important:</strong> Fieldnote is an educational guide, not a substitute for emergency services, professional medical care, or hands-on training. In an immediate life-threatening emergency, contact your local emergency number and follow the dispatcher’s instructions. Guidance can vary by location and situation. <a href="about.html" style="color:var(--green);font-weight:700;">About Fieldnote →</a></div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <div><div class="modal-label" id="modalLabel">Field guide</div><h2 id="modalTitle"></h2></div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close guide">×</button>
+      </div>
+      <div id="modalContent"></div>
+      <div class="modal-footer">If someone may be in immediate danger, contact local emergency services now. Follow the emergency dispatcher’s instructions.</div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const emergencyGuides = [
+      {
+        id: "bleeding", title: "Severe bleeding", short: "Apply firm, direct pressure and get urgent help.", icon: "🩹",
+        description: "Heavy bleeding can become life-threatening quickly. Keep yourself safe and call your local emergency number.",
+        alert: "Do not remove an object embedded in a wound. Apply pressure around it and wait for professional help.",
+        steps: ["Call emergency services, or ask someone nearby to call. Put the phone on speaker if you can.", "Use gloves or a clean barrier if available. Press firmly on the wound with clean cloth or gauze.", "Keep steady pressure. If blood comes through, add more material on top without lifting the first layer.", "Keep the person still and warm. Stay with them and watch their breathing until help arrives."]
+      },
+      {
+        id: "unresponsive", title: "Unresponsive person", short: "Check safety and breathing. Call for emergency help.", icon: "🫁",
+        description: "An unresponsive person needs urgent assessment. Do not put yourself in danger when approaching.",
+        alert: "If they are not breathing normally, tell the dispatcher and follow their CPR instructions. Use an AED if available and follow its prompts.",
+        steps: ["Check that the area is safe. Speak loudly and gently tap their shoulder; do not shake them forcefully.", "Call your local emergency number, or ask someone specific to call and bring an AED if one is nearby.", "Check for normal breathing for no more than 10 seconds. Gasping is not normal breathing.", "If they are not breathing normally, begin CPR if you can and follow the dispatcher’s instructions. If they are breathing, keep their airway clear and monitor them."]
+      },
+      {
+        id: "lost", title: "Lost outdoors", short: "Pause, stay visible, and share your location.", icon: "🧭",
+        description: "A deliberate pause helps conserve energy and prevents a difficult situation from getting worse.",
+        alert: "If there is immediate danger, injury, severe weather, or no safe route, contact emergency services. Do not take a risky shortcut.",
+        steps: ["Stop moving and get to a safe place. Breathe slowly and assess injuries, weather, daylight, and supplies.", "Use your phone’s map or emergency location-sharing feature if available. Contact a trusted person or local rescue service.", "Stay together if in a group. Make yourself visible and audible; use a whistle or bright clothing if you have them.", "Conserve battery and warmth. Move only if your current spot is unsafe or you have clear, reliable directions."]
+      },
+      {
+        id: "fire", title: "Fire or smoke", short: "Get out, stay low under smoke, and call from safety.", icon: "🔥",
+        description: "Your priority is to leave the danger area and alert emergency services.",
+        alert: "Never re-enter a burning building. If clothing catches fire: stop, drop, and roll; cover the face if possible.",
+        steps: ["Alert others and leave immediately using the safest available exit. Do not stop to collect belongings.", "If there is smoke, stay low where the air may be clearer. Feel doors with the back of your hand; do not open a hot door.", "Once safely outside, move well away from the building and call your local emergency number.", "Tell responders if anyone may still be inside. Do not go back in for any reason."]
+      },
+      {
+        id: "heat", title: "Heat illness", short: "Move to shade, cool the person, and watch for danger signs.", icon: "☀️",
+        description: "Heat illness can worsen quickly. Confusion, fainting, or very hot skin can signal a medical emergency.",
+        alert: "If the person is confused, collapses, has a seizure, or is very unwell, call emergency services immediately. Do not give fluids to someone who is not fully alert.",
+        steps: ["Move the person to shade or a cooler place and call for urgent medical help if severe symptoms are present.", "Loosen excess clothing and cool them with cool wet cloths, fanning, or cool water while help is coming.", "If fully alert and able to swallow, offer small sips of cool water.", "Stay with them and watch for changes. Do not leave them alone or delay emergency care."]
+      },
+      {
+        id: "cold", title: "Severe cold", short: "Get sheltered, remove wet layers, and warm gently.", icon: "❄️",
+        description: "Prolonged cold and wet conditions can be dangerous. Confusion, clumsiness, or unusual drowsiness need urgent attention.",
+        alert: "Call emergency services for confusion, reduced responsiveness, or severe symptoms. Handle a very cold person gently and do not rub their skin or use direct high heat.",
+        steps: ["Move to a dry, sheltered place and call for help if symptoms are serious.", "Replace wet clothing with dry layers if possible. Insulate the person from cold ground and wind.", "Warm the center of the body gradually with dry blankets. Offer a warm, sweet drink only if fully alert.", "Stay with them and monitor breathing and responsiveness while waiting for help."]
+      }
+    ];
+
+    const skillGuides = [
+      {
+        id: "first-aid-basics", title: "First-aid essentials", category: "first aid", icon: "🩺", tag: "First aid", description: "A calm first response, from scene safety to calling for help.",
+        steps: ["Make sure the scene is safe before approaching.", "Check whether the person responds and is breathing normally.", "Call your local emergency number for serious or life-threatening problems.", "Give only the first aid you are trained to provide; follow dispatcher instructions.", "Stay with the person and keep them comfortable until help arrives."],
+        alert: "Consider taking an accredited first-aid course. Practice and local protocols matter."
+      },
+      {
+        id: "navigation", title: "Basic navigation", category: "outdoors", icon: "🧭", tag: "Outdoors", description: "Use a map, landmarks, and a simple plan to stay oriented.",
+        steps: ["Before leaving, check the route, weather, daylight, and expected return time.", "Carry an offline map and a charged phone; do not rely on mobile signal.", "At junctions, confirm your location and direction before continuing.", "If disoriented, stop somewhere safe, retrace only if you are certain, and contact someone with your location."],
+        alert: "Do not use a compass or phone as your only navigation tool in unfamiliar or hazardous terrain."
+      },
+      {
+        id: "water", title: "Safer drinking water", category: "outdoors", icon: "💧", tag: "Outdoors", description: "Plan ahead and treat water using trusted local guidance.",
+        steps: ["Carry enough safe water for your route and conditions; needs vary widely.", "Use sealed or officially treated water when available.", "When outdoors, follow local public-health advice for boiling, filtration, or disinfection.", "If water may be chemically contaminated, boiling or basic filters may not make it safe; find another source and seek local advice."],
+        alert: "Water treatment depends on the contaminant. Check current local health guidance before travel."
+      },
+      {
+        id: "shelter", title: "Shelter & staying warm", category: "outdoors", icon: "⛺", tag: "Outdoors", description: "Reduce exposure to wind, rain, heat, and cold.",
+        steps: ["Choose a location away from hazards such as flood channels, falling branches, and unstable slopes.", "Use layers to stay dry and protect yourself from wind or sun.", "Insulate yourself from cold ground with a pad or dry materials.", "Keep ventilation in mind; never use a stove, charcoal, or open flame inside an enclosed shelter."],
+        alert: "Never use fuel-burning heaters or cooking equipment in enclosed spaces because carbon monoxide can be deadly."
+      },
+      {
+        id: "trip-plan", title: "Make a trip plan", category: "preparedness", icon: "🗺️", tag: "Preparedness", description: "Help others know where to look if plans change.",
+        steps: ["Share your route, companions, and expected return time with a trusted person.", "Agree when and how you will check in, and what they should do if you miss it.", "Save local emergency numbers, accommodation details, and key contacts offline.", "Check local alerts and leave an updated plan if your route or timing changes."],
+        alert: "For remote travel, learn local rescue procedures and check-in expectations before departure."
+      },
+      {
+        id: "emergency-kit", title: "Build a personal kit", category: "preparedness", icon: "🎒", tag: "Preparedness", description: "Pack for your health needs, destination, and likely disruptions.",
+        steps: ["Start with water, food, light, essential medicines, and a first-aid kit.", "Add a phone power bank, emergency contacts, and copies of important information.", "Pack clothing and supplies for the climate, terrain, and length of your trip.", "Check expiry dates and replace used or outdated items regularly."],
+        alert: "A kit is not a substitute for training, a travel plan, or following official local advice."
+      }
+    ];
+
+    const countries = [
+      "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan",
+      "Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi",
+      "Cambodia","Cameroon","Canada","Cape Verde","Central African Republic","Chad","Chile","China","Colombia","Comoros","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic",
+      "Democratic Republic of the Congo","Denmark","Djibouti","Dominica","Dominican Republic",
+      "Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia",
+      "Fiji","Finland","France",
+      "Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana",
+      "Haiti","Honduras","Hungary",
+      "Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast",
+      "Jamaica","Japan","Jordan",
+      "Kazakhstan","Kenya","Kiribati","Kosovo","Kuwait","Kyrgyzstan",
+      "Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg",
+      "Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar",
+      "Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway",
+      "Oman",
+      "Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal",
+      "Qatar",
+      "Republic of the Congo","Romania","Russia","Rwanda",
+      "Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria",
+      "Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu",
+      "Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan",
+      "Vanuatu","Vatican City","Venezuela","Vietnam",
+      "Yemen",
+      "Zambia","Zimbabwe"
+    ];
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalLabel = document.getElementById("modalLabel");
+    const modalContent = document.getElementById("modalContent");
+    let activeFilter = "all";
+    let searchTerm = "";
+    let emergencyGuidesExpanded = false;
+    let lastFocusedElement = null;
+    let toastTimer;
+    let emergencyNumberRows = [];
+    let tripAlarmTimer = null;
+    let tripAlarmAudioContext = null;
+
+    function normalizeCountry(value) {
+      return String(value || "")
+        .replace(/\[[^\]]+\]/g, "")
+        .replace(/\([^)]*\)/g, "")
+        .replace(/\b(the)\b/gi, "")
+        .replace(/[^a-z]/gi, "")
+        .toLowerCase();
+    }
+
+    function populateCountries() {
+      const select = document.getElementById("countrySelect");
+      select.innerHTML = '<option value="">Choose a country</option>' +
+        countries.map(function (country) { return '<option value="' + escapeHtml(country) + '">' + escapeHtml(country) + "</option>"; }).join("");
+    }
+
+    async function loadEmergencyNumbers() {
+      try {
+        const url = "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_emergency_telephone_numbers&prop=text&format=json&origin=*";
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Emergency-number directory unavailable");
+        const payload = await response.json();
+        const html = payload.parse && payload.parse.text ? payload.parse.text["*"] : "";
+        const documentFragment = new DOMParser().parseFromString(html, "text/html");
+        documentFragment.querySelectorAll("table.wikitable tbody tr").forEach(function (row) {
+          const cells = Array.from(row.querySelectorAll("th, td")).map(function (cell) { return cell.textContent.replace(/\s+/g, " ").trim(); });
+          if (cells.length >= 4) emergencyNumberRows.push({ country: cells[0], ambulance: cells[1], fire: cells[2], police: cells[3] });
+          if (cells.length === 3) emergencyNumberRows.push({ country: cells[0], ambulance: cells[1], fire: "", police: cells[2] });
+        });
+        showToast("Worldwide emergency numbers loaded.");
+      } catch (error) {
+        emergencyNumberRows = [];
+      }
+    }
+
+    function findEmergencyNumbers(country) {
+      const wanted = normalizeCountry(country);
+      return emergencyNumberRows.find(function (row) {
+        const candidate = normalizeCountry(row.country);
+        return candidate === wanted || (wanted.length > 3 && (candidate.includes(wanted) || wanted.includes(candidate)));
+      });
+    }
+
+    function phoneLink(value) {
+      const number = String(value || "").split(/[\/,;]/)[0].replace(/[^\d+#*]/g, "");
+      return number ? '<a href="tel:' + escapeHtml(number) + '">Call ' + escapeHtml(value) + "</a>" : "<span>See local advice</span>";
+    }
+
+    function renderEmergencyNumbers(country) {
+      const grid = document.getElementById("numberGrid");
+      if (!country) {
+        grid.innerHTML = '<div class="services-empty">Select a country to view emergency numbers.</div>';
+        return;
+      }
+      const numbers = findEmergencyNumbers(country);
+      if (!numbers) {
+        grid.innerHTML =
+          '<div class="number-card"><span>Emergency</span><strong>112 / 911</strong><a href="tel:112">Call 112</a></div>' +
+          '<div class="number-card"><span>Police</span><strong>Local number</strong><span>Verify before travel</span></div>' +
+          '<div class="number-card"><span>Fire</span><strong>Local number</strong><span>Verify before travel</span></div>';
+        return;
+      }
+      grid.innerHTML =
+        '<div class="number-card"><span>Ambulance</span><strong>' + escapeHtml(numbers.ambulance || "Local number") + "</strong>" + phoneLink(numbers.ambulance) + "</div>" +
+        '<div class="number-card"><span>Police</span><strong>' + escapeHtml(numbers.police || "Local number") + "</strong>" + phoneLink(numbers.police) + "</div>" +
+        '<div class="number-card"><span>Fire</span><strong>' + escapeHtml(numbers.fire || "Local number") + "</strong>" + phoneLink(numbers.fire) + "</div>";
+    }
+
+    function formatFacilityAddress(item) {
+      const address = item.address || {};
+      return [address.road, address.house_number, address.suburb, address.city || address.town || address.village, address.state, address.postcode]
+        .filter(function (part, index, parts) { return part && parts.indexOf(part) === index; })
+        .join(", ");
+    }
+
+    function renderFacilities(items) {
+      const grid = document.getElementById("facilityGrid");
+      if (!items.length) {
+        grid.innerHTML = '<div class="services-empty">No named facilities were found. Call the country emergency number or ask local authorities.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(function (item) {
+        const address = formatFacilityAddress(item) || item.display_name || "Address not listed";
+        const query = encodeURIComponent(address);
+        return '<article class="facility-card">' +
+          '<span class="facility-type">' + escapeHtml(item.facilityType) + "</span>" +
+          "<h4>" + escapeHtml(item.name || "Unnamed " + item.facilityType) + "</h4>" +
+          "<p>" + escapeHtml(address) + "</p>" +
+          '<a href="https://www.google.com/maps/search/?api=1&query=' + query + '" target="_blank" rel="noopener noreferrer">Open in maps →</a>' +
+          "</article>";
+      }).join("");
+    }
+
+    async function findFacilities(country, latitude, longitude) {
+      const status = document.getElementById("facilityStatus");
+      const grid = document.getElementById("facilityGrid");
+      grid.innerHTML = '<div class="services-empty">Searching public map data…</div>';
+      status.textContent = "Searching";
+      const searches = [
+        { type: "Fire station", query: "fire station" },
+        { type: "Police station", query: "police station" },
+        { type: "Hospital", query: "hospital" }
+      ];
+      try {
+        let viewbox = "";
+        if (latitude != null && longitude != null) {
+          viewbox = (longitude - 0.5) + "," + (latitude + 0.5) + "," + (longitude + 0.5) + "," + (latitude - 0.5);
+        } else if (country) {
+          const countryParams = new URLSearchParams({ format: "json", limit: "1", addressdetails: "1", accept_language: "en", q: country });
+          const countryResponse = await fetch("https://nominatim.openstreetmap.org/search?" + countryParams.toString());
+          if (countryResponse.ok) {
+            const countryResult = await countryResponse.json();
+            if (countryResult.length && countryResult[0].boundingbox) {
+              const box = countryResult[0].boundingbox;
+              viewbox = box[2] + "," + box[1] + "," + box[3] + "," + box[0];
+            }
+          }
+        }
+        const results = await Promise.all(searches.map(function (search) {
+          const params = new URLSearchParams({
+            format: "json",
+            limit: "8",
+            addressdetails: "1",
+            accept_language: "en",
+            q: search.query + (country ? " " + country : "")
+          });
+          if (viewbox) {
+            params.set("viewbox", viewbox);
+            params.set("bounded", "1");
+          }
+          return fetch("https://nominatim.openstreetmap.org/search?" + params.toString())
+            .then(function (response) { if (!response.ok) throw new Error("Map search unavailable"); return response.json(); })
+            .then(function (items) { return items.map(function (item) { item.facilityType = search.type; return item; }); });
+        }));
+        const facilities = [].concat.apply([], results).filter(function (item, index, all) {
+          return all.findIndex(function (candidate) { return candidate.place_id === item.place_id; }) === index;
+        }).slice(0, 18);
+        renderFacilities(facilities);
+        status.textContent = facilities.length + " named facilities found";
+      } catch (error) {
+        grid.innerHTML = '<div class="services-empty">Facility search could not load. Check your connection and try again.</div>';
+        status.textContent = "Search unavailable";
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+      });
+    }
+
+    function renderEmergencyCards() {
+      const grid = document.getElementById("emergencyGrid");
+      const visibleGuides = emergencyGuidesExpanded ? emergencyGuides : emergencyGuides.slice(0, 4);
+      grid.innerHTML = visibleGuides.map(function (guide) {
+        return '<button class="emergency-card searchable" type="button" data-guide="' + guide.id + '" data-search="' + escapeHtml((guide.title + " " + guide.short).toLowerCase()) + '">' +
+          '<span class="card-icon" aria-hidden="true">' + guide.icon + '</span><strong>' + escapeHtml(guide.title) + '</strong><span>' + escapeHtml(guide.short) + '</span></button>';
+      }).join("");
+      document.getElementById("allEmergencies").textContent = emergencyGuidesExpanded ? "Show fewer guides ↑" : "See all guides ↗";
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skillGrid");
+      const matching = skillGuides.filter(function (guide) {
+        const categoryMatches = activeFilter === "all" || guide.category === activeFilter;
+        const textMatches = !searchTerm || (guide.title + " " + guide.description + " " + guide.category).toLowerCase().includes(searchTerm);
+        return categoryMatches && textMatches;
+      });
+      grid.innerHTML = matching.map(function (guide) {
+        return '<article class="skill-card searchable" data-search="' + escapeHtml((guide.title + " " + guide.description + " " + guide.category).toLowerCase()) + '">' +
+          '<div class="skill-top"><span class="skill-tag">' + escapeHtml(guide.tag) + '</span><span class="skill-emoji" aria-hidden="true">' + guide.icon + '</span></div>' +
+          '<div class="skill-body"><h3>' + escapeHtml(guide.title) + '</h3><p>' + escapeHtml(guide.description) + '</p>' +
+          '<button class="skill-open" type="button" data-skill="' + guide.id + '">Open guide <span aria-hidden="true">→</span></button></div></article>';
+      }).join("");
+      document.getElementById("emptyState").style.display = matching.length ? "none" : "block";
+      applySearch();
+    }
+
+    function openGuide(guide, label) {
+      if (!guide) return;
+      lastFocusedElement = document.activeElement;
+      modalLabel.textContent = label;
+      modalTitle.textContent = guide.title;
+      const steps = guide.steps.map(function (step) { return "<li>" + escapeHtml(step) + "</li>"; }).join("");
+      modalContent.innerHTML = '<p class="modal-description">' + escapeHtml(guide.description) + '</p>' +
+        (guide.alert ? '<div class="modal-alert"><strong>Keep in mind:</strong> ' + escapeHtml(guide.alert) + '</div>' : "") +
+        '<ol>' + steps + '</ol>';
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("modalClose").focus();
+    }
+
+    function closeGuide() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
+    }
+
+    function openEmergencyHelp() {
+      lastFocusedElement = document.activeElement;
+      modalLabel.textContent = "Immediate danger";
+      modalTitle.textContent = "Get emergency help";
+      modalContent.innerHTML = '<p class="modal-description">If you or someone else may be in immediate danger, contact your local emergency number now. This guide cannot contact responders for you.</p>' +
+        '<div class="modal-alert"><strong>Not sure of the number?</strong> Use your phone’s emergency call feature or ask someone nearby to contact local emergency services. The emergency number differs by country.</div>' +
+        '<ol><li>Move away from immediate danger only if it is safe to do so.</li><li>Give the dispatcher your location, what happened, and whether anyone is injured.</li><li>Follow the dispatcher’s instructions. Ask a nearby person to meet responders if safe.</li></ol>' +
+        '<button type="button" class="modal-action" id="helpUnderstood">I understand</button>';
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("modalClose").focus();
+      document.getElementById("helpUnderstood").addEventListener("click", closeGuide);
+    }
+
+    function applySearch() {
+      const term = searchTerm.trim().toLowerCase();
+      document.querySelectorAll(".emergency-card").forEach(function (card) {
+        const matches = !term || card.dataset.search.includes(term);
+        card.style.display = matches ? "" : "none";
+      });
+      const emergencyVisible = Array.from(document.querySelectorAll(".emergency-card")).some(function (card) { return card.style.display !== "none"; });
+      const emergencySection = document.getElementById("emergencies");
+      emergencySection.style.display = term && !emergencyVisible ? "none" : "";
+      renderSkillSearch(term);
+    }
+
+    function renderSkillSearch(term) {
+      document.querySelectorAll(".skill-card").forEach(function (card) {
+        card.style.display = !term || card.dataset.search.includes(term) ? "" : "none";
+      });
+      const hasVisibleSkills = Array.from(document.querySelectorAll(".skill-card")).some(function (card) { return card.style.display !== "none"; });
+      document.getElementById("emptyState").style.display = hasVisibleSkills ? "none" : "block";
+    }
+
+    function updateKitProgress() {
+      const boxes = Array.from(document.querySelectorAll("[data-kit]"));
+      const checked = boxes.filter(function (box) { return box.checked; }).length;
+      document.getElementById("kitCount").textContent = checked + " / " + boxes.length + " packed";
+      document.getElementById("kitProgress").style.width = (checked / boxes.length * 100) + "%";
+    }
+
+    function ringTripAlarm(reminderNumber) {
+      try {
+        if (!tripAlarmAudioContext) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) tripAlarmAudioContext = new AudioContext();
+        }
+        if (tripAlarmAudioContext) {
+          for (let index = 0; index < 3; index += 1) {
+            const oscillator = tripAlarmAudioContext.createOscillator();
+            const gain = tripAlarmAudioContext.createGain();
+            const startAt = tripAlarmAudioContext.currentTime + index * 0.28;
+            oscillator.type = "sine";
+            oscillator.frequency.value = 880;
+            gain.gain.setValueAtTime(0.0001, startAt);
+            gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.18);
+            oscillator.connect(gain);
+            gain.connect(tripAlarmAudioContext.destination);
+            oscillator.start(startAt);
+            oscillator.stop(startAt + 0.2);
+          }
+        }
+      } catch (error) {
+        // The visual reminder and notification remain available if audio is blocked.
+      }
+      const message = "Check your go-bag essentials — reminder " + reminderNumber + " of 6.";
+      showToast(message);
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Fieldnote trip reminder", { body: message, tag: "fieldnote-go-bag-" + reminderNumber });
+      }
+    }
+
+    function stopTripAlarm(saveStopped) {
+      if (tripAlarmTimer) window.clearInterval(tripAlarmTimer);
+      tripAlarmTimer = null;
+      if (saveStopped !== false) localStorage.removeItem("fieldnote-trip-alarm");
+      document.getElementById("tripAlarm").classList.remove("running");
+      document.getElementById("tripAlarmTitle").textContent = "Trip go-bag reminder";
+      document.getElementById("tripAlarmStatus").textContent = "Rings every 5 minutes for 30 minutes";
+    }
+
+    function updateTripAlarm() {
+      const alarm = JSON.parse(localStorage.getItem("fieldnote-trip-alarm") || "null");
+      if (!alarm || !alarm.startedAt) {
+        stopTripAlarm(false);
+        return;
+      }
+      const elapsed = Date.now() - alarm.startedAt;
+      const duration = 30 * 60 * 1000;
+      const interval = 5 * 60 * 1000;
+      const nextReminder = (Math.floor(elapsed / interval) + 1) * interval;
+      const remaining = Math.max(0, nextReminder - elapsed);
+      const reminderNumber = Math.floor(elapsed / interval) + 1;
+      const elapsedMinutes = Math.floor(elapsed / interval);
+      const marker = "reminder-" + elapsedMinutes;
+      document.getElementById("tripAlarm").classList.add("running");
+      document.getElementById("tripAlarmTitle").textContent = "Trip reminder active";
+      document.getElementById("tripAlarmStatus").textContent = "Next reminder in " + Math.ceil(remaining / 60000) + " min";
+      if (elapsed >= interval && elapsedMinutes <= 6 && alarm.lastReminder !== marker) {
+        alarm.lastReminder = marker;
+        localStorage.setItem("fieldnote-trip-alarm", JSON.stringify(alarm));
+        ringTripAlarm(elapsedMinutes);
+      }
+      if (elapsed >= duration) {
+        stopTripAlarm(true);
+        showToast("The 30-minute go-bag reminder period has finished.");
+      }
+    }
+
+    function startTripAlarm() {
+      const alarm = { startedAt: Date.now(), lastReminder: "reminder-0" };
+      localStorage.setItem("fieldnote-trip-alarm", JSON.stringify(alarm));
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(function () {});
+      }
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          tripAlarmAudioContext = tripAlarmAudioContext || new AudioContext();
+          if (tripAlarmAudioContext.state === "suspended") tripAlarmAudioContext.resume();
+        }
+      } catch (error) {}
+      updateTripAlarm();
+      if (tripAlarmTimer) window.clearInterval(tripAlarmTimer);
+      tripAlarmTimer = window.setInterval(updateTripAlarm, 1000);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2600);
+    }
+
+    renderEmergencyCards();
+    renderSkills();
+    populateCountries();
+    loadEmergencyNumbers();
+
+    document.getElementById("countrySelect").addEventListener("change", function (event) {
+      const country = event.target.value;
+      renderEmergencyNumbers(country);
+      if (country) findFacilities(country);
+    });
+
+    document.getElementById("useLocation").addEventListener("click", function () {
+      if (!navigator.geolocation) {
+        showToast("Location access is not supported by this browser.");
+        return;
+      }
+      const status = document.getElementById("facilityStatus");
+      status.textContent = "Requesting location";
+      navigator.geolocation.getCurrentPosition(function (position) {
+        document.getElementById("countrySelect").value = "";
+        renderEmergencyNumbers("");
+        findFacilities("", position.coords.latitude, position.coords.longitude);
+      }, function () {
+        status.textContent = "Location access was not granted";
+        showToast("Location access is off. Choose a country instead.");
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 });
+    });
+
+    try {
+      const savedKit = JSON.parse(localStorage.getItem("fieldnote-kit") || "[]");
+      document.querySelectorAll("[data-kit]").forEach(function (box) { box.checked = savedKit.includes(box.dataset.kit); });
+    } catch (error) {
+      showToast("Your checklist is available for this visit, but couldn't be restored.");
+    }
+    updateKitProgress();
+    const savedTripAlarm = JSON.parse(localStorage.getItem("fieldnote-trip-alarm") || "null");
+    if (savedTripAlarm && savedTripAlarm.startedAt) {
+      updateTripAlarm();
+      tripAlarmTimer = window.setInterval(updateTripAlarm, 1000);
+    }
+
+    document.addEventListener("click", function (event) {
+      const emergencyButton = event.target.closest("[data-guide]");
+      if (emergencyButton) {
+        const guide = emergencyGuides.find(function (item) { return item.id === emergencyButton.dataset.guide; });
+        openGuide(guide, "Emergency guide");
+      }
+      const skillButton = event.target.closest("[data-skill]");
+      if (skillButton) {
+        const guide = skillGuides.find(function (item) { return item.id === skillButton.dataset.skill; });
+        openGuide(guide, "Essential skill");
+      }
+    });
+
+    document.getElementById("helpButton").addEventListener("click", openEmergencyHelp);
+    document.getElementById("emergencyButton").addEventListener("click", function () { document.getElementById("emergencies").scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("skillsButton").addEventListener("click", function () { document.getElementById("skills").scrollIntoView({ behavior: "smooth" }); });
+    document.getElementById("allEmergencies").addEventListener("click", function () {
+      emergencyGuidesExpanded = !emergencyGuidesExpanded;
+      renderEmergencyCards();
+      applySearch();
+    });
+    document.getElementById("clearSearch").addEventListener("click", function () {
+      document.getElementById("searchInput").value = "";
+      searchTerm = "";
+      activeFilter = "all";
+      document.querySelectorAll(".filter-chip").forEach(function (chip) { chip.classList.toggle("selected", chip.dataset.filter === "all"); });
+      renderSkills();
+      document.getElementById("emergencies").style.display = "";
+    });
+    document.getElementById("searchInput").addEventListener("input", function (event) {
+      searchTerm = event.target.value.toLowerCase();
+      renderSkills();
+    });
+    document.querySelectorAll(".filter-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        activeFilter = chip.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach(function (item) { item.classList.toggle("selected", item === chip); });
+        renderSkills();
+      });
+    });
+    document.querySelectorAll("[data-kit]").forEach(function (box) {
+      box.addEventListener("change", function () {
+        const checkedItems = Array.from(document.querySelectorAll("[data-kit]:checked")).map(function (item) { return item.dataset.kit; });
+        updateKitProgress();
+        try {
+          localStorage.setItem("fieldnote-kit", JSON.stringify(checkedItems));
+        } catch (error) {
+          showToast("Checklist updated for this visit, but couldn't be saved.");
+        }
+      });
+    });
+    document.getElementById("startTripAlarm").addEventListener("click", startTripAlarm);
+    document.getElementById("stopTripAlarm").addEventListener("click", function () { stopTripAlarm(true); showToast("Trip go-bag reminders stopped."); });
+    document.getElementById("modalClose").addEventListener("click", closeGuide);
+    modalBackdrop.addEventListener("click", function (event) { if (event.target === modalBackdrop) closeGuide(); });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && modalBackdrop.classList.contains("open")) closeGuide();
+      if (event.key === "Tab" && modalBackdrop.classList.contains("open")) {
+        const focusable = modalBackdrop.querySelectorAll("button, a, input, [tabindex]:not([tabindex='-1'])");
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    document.getElementById("shareButton").addEventListener("click", async function () {
+      try {
+        if (navigator.share) await navigator.share({ title: "Fieldnote — Ready when it matters", text: "Practical emergency guidance and essential skills.", url: window.location.href });
+        else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("Guide link copied.");
+        } else showToast("Copy this page's address to share the guide.");
+      } catch (error) {
+        if (error.name !== "AbortError") showToast("Couldn't share automatically. You can copy this page's address.");
+      }
+    });
+
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const sections = navLinks.map(function (link) { return document.querySelector(link.getAttribute("href")); }).filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) navLinks.forEach(function (link) { link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id); });
+        });
+      }, { rootMargin: "-30% 0px -60% 0px" });
+      sections.forEach(function (section) { observer.observe(section); });
+    }
+  </script>
+</body>
+</html>
